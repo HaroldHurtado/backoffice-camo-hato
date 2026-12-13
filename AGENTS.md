@@ -84,6 +84,8 @@ BackofficeCamoHato/
 - Un módulo no importa código interno de otro; solo consume su API pública (servicios o modelos).
 - No uses Rails Engines: agregan complejidad innecesaria para este tamaño.
 - Controladores delgados: reciben, validan y delegan. La lógica vive en modelos o servicios.
+- Autenticación con Devise: el backoffice usa sesión por cookie + CSRF; la app móvil usa
+  token Bearer (`Authorization: Bearer <token>`). Los tokens se guardan como digest, nunca en claro.
 - Un servicio = una responsabilidad (`CreateInvoice`, `CancelOrder`).
 - Validaciones en el modelo; reglas complejas en servicios o value objects.
 - Migraciones reversibles; índices y claves foráneas explícitas.
@@ -140,6 +142,5 @@ BackofficeCamoHato/
 
 ## Fuera de alcance (inicial)
 
-- Autenticación del backoffice (se definirá más adelante).
 - Microservicios, Docker y despliegue, salvo que se pida explícitamente.
 - Notificaciones push, pagos y apps móviles.

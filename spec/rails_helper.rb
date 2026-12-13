@@ -35,6 +35,12 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
+  # En tests no se valida CSRF (igual que ActionController::Base en el ambiente test).
+  ApplicationController.allow_forgery_protection = false
+
+  # Helpers de FactoryBot (create, build, attributes_for...).
+  config.include FactoryBot::Syntax::Methods
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')

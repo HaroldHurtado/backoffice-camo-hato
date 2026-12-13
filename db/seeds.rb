@@ -1,9 +1,18 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# Crea (si no existe) el primer usuario administrador del backoffice.
+# Las credenciales se toman de variables de entorno; nunca se guardan en el repo.
 #
-# Example:
+#   ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=... bin/rails db:seed
 #
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+email = ENV.fetch("ADMIN_EMAIL", "admin@camohato.local")
+password = ENV.fetch("ADMIN_PASSWORD", "ChangeMe123!")
+
+user = User.find_or_initialize_by(email: email)
+
+if user.new_record?
+  user.password = password
+  user.password_confirmation = password
+  user.save!
+  puts "Usuario creado: #{email}"
+else
+  puts "El usuario ya existe: #{email}"
+end

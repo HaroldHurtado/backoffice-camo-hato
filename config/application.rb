@@ -7,7 +7,7 @@ require "active_job/railtie"
 require "active_record/railtie"
 # require "active_storage/engine"
 require "action_controller/railtie"
-# require "action_mailer/railtie"
+require "action_mailer/railtie"
 # require "action_mailbox/engine"
 # require "action_text/engine"
 require "action_view/railtie"
@@ -40,5 +40,20 @@ module BackofficeCamoHato
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # El backoffice usa sesión por cookie (Devise), aunque la app sea API-only.
+    # La app móvil no usa esta sesión: se autentica con token Bearer.
+    config.session_store :cookie_store,
+                         key: "_backoffice_camo_hato_session",
+                         same_site: :lax,
+                         httponly: true,
+                         secure: Rails.env.production?
+
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use config.session_store, config.session_options
+
+    # URL pública del backoffice para los enlaces de los correos
+    # (por ejemplo, restablecer contraseña).
+    config.x.backoffice_url = ENV.fetch("BACKOFFICE_URL", "http://localhost:5173")
   end
 end

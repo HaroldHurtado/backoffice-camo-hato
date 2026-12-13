@@ -5,9 +5,23 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # Rutas de Devise desactivadas: la autenticación se expone con endpoints JSON propios
+  # en /api/v1/auth (el backoffice React y la app móvil consumen la misma API).
+  devise_for :users, skip: :all
+
   namespace :api do
     namespace :v1 do
       get "health", to: "health#index"
+      get "csrf", to: "csrf#show"
+
+      namespace :auth do
+        # Backoffice: sesión por cookie.
+        resource :session, only: %i[show create destroy], controller: "sessions"
+        # Recuperación de contraseña.
+        resource :password, only: %i[create update], controller: "passwords"
+        # App móvil: token de API (Authorization: Bearer).
+        resource :api_token, only: %i[show create destroy], controller: "api_tokens"
+      end
     end
   end
 
