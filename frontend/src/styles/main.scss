@@ -1,0 +1,5 @@
+// Punto único de entrada de estilos del backoffice.
+// Bootstrap se importa aquí y en ningún otro archivo.
+@import 'variables';
+@import 'bootstrap/scss/bootstrap';
+@import 'overrides';

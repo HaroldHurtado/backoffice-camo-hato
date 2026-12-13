@@ -1,0 +1,11 @@
+{
+  "name": "backoffice-camo-hato",
+  "private": true,
+  "description": "Scripts de build para Heroku; el frontend vive en frontend/.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "heroku-postbuild": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build"
+  }
+}
