@@ -1,0 +1,23 @@
+# Despliegue gratuito en Render (Blueprint).
+# Render toma este archivo del repo y crea el Web Service automáticamente.
+services:
+  - type: web
+    name: backoffice-camo-hato
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      # Se completan a mano en el dashboard de Render (nunca en el repo).
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: BACKOFFICE_URL
+        sync: false
+      - key: APP_HOST
+        sync: false

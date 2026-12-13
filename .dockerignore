@@ -1,0 +1,11 @@
+.git
+.github
+log/*.log
+tmp/cache
+tmp/pids
+tmp/mails
+frontend/node_modules
+node_modules
+public/backoffice
+config/master.key
+.env*
