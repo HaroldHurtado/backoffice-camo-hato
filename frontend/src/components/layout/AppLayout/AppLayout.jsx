@@ -17,9 +17,15 @@ export default function AppLayout() {
     <div className="app-shell">
       <header className="navbar navbar-expand bg-dark" data-bs-theme="dark">
         <div className="container-fluid">
-          <Link className="navbar-brand fw-semibold" to="/inicio">
+          <Link className="navbar-brand fw-semibold" to="/animales">
             Backoffice CamoHato
           </Link>
+
+          <nav className="navbar-nav flex-row gap-3 me-auto ms-3">
+            <Link className="nav-link" to="/animales">
+              Animales
+            </Link>
+          </nav>
 
           {user && (
             <div className="d-flex align-items-center gap-3">

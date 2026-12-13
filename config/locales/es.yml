@@ -1,0 +1,161 @@
+es:
+  # Nombres de modelos y atributos (labels de formularios y mensajes de error).
+  activerecord:
+    models:
+      herd/animal:
+        one: "Animal"
+        other: "Animales"
+      herd/genealogy:
+        one: "Genealogía"
+        other: "Genealogías"
+      herd/health_record:
+        one: "Registro sanitario"
+        other: "Registros sanitarios"
+      herd/farm:
+        one: "Finca"
+        other: "Fincas"
+    attributes:
+      herd/animal:
+        ear_tag_code: "Código de arete"
+        gender: "Sexo"
+        herd_category: "Categoría de hato"
+        status: "Estado"
+        name_or_number: "Nombre o número"
+        brand_code: "Fierro/marca"
+        birth_date: "Fecha de nacimiento"
+        breed_or_cross: "Raza/cruce"
+        current_weight_kg: "Peso actual (kg)"
+        origin_farm: "Finca de origen"
+        origin_farm_id: "Finca de origen"
+      herd/genealogy:
+        animal: "Animal"
+        sire: "Padre"
+        sire_id: "Padre"
+        dam: "Madre"
+        dam_id: "Madre"
+        conception_type: "Método de concepción"
+      herd/health_record:
+        animal: "Animal"
+        animal_id: "Animal"
+        event_date: "Fecha del evento"
+        event_type: "Tipo de evento"
+        product_name: "Producto"
+        dosage: "Dosis/vía"
+        withdrawal_days: "Días de retiro"
+        next_due_date: "Próxima dosis"
+      herd/farm:
+        name: "Nombre"
+
+  # Textos de la interfaz.
+  app:
+    name: "Backoffice CamoHato"
+    actions:
+      save: "Guardar"
+      cancel: "Cancelar"
+      edit: "Editar"
+      delete: "Eliminar"
+      archive: "Archivar"
+      search: "Buscar"
+      filter: "Filtrar"
+      back: "Volver"
+      confirm: "Confirmar"
+      close: "Cerrar"
+      new_animal: "Nuevo animal"
+      new_health_record: "Registrar evento sanitario"
+      edit_genealogy: "Editar genealogía"
+    nav:
+      home: "Inicio"
+      animals: "Animales"
+    messages:
+      animal_created: "Animal creado correctamente."
+      animal_updated: "Animal actualizado correctamente."
+      animal_archived: "Animal archivado correctamente."
+      genealogy_saved: "Genealogía guardada correctamente."
+      genealogy_removed: "Genealogía eliminada correctamente."
+      health_record_created: "Evento sanitario registrado."
+      health_record_updated: "Evento sanitario actualizado."
+      health_record_deleted: "Evento sanitario eliminado."
+      withdraw_active: "Período de retiro activo: no consumir ni vender hasta el %{date}."
+      no_results: "No hay animales que coincidan con la búsqueda."
+      confirm_archive: "¿Archivar este animal? Se conservará todo su historial."
+    sections:
+      identity: "Identificación"
+      genealogy: "Genealogía"
+      health: "Historial sanitario"
+      filters: "Filtros"
+
+  # Valores de los enums (en la base se guardan en inglés).
+  enums:
+    herd/animal:
+      gender:
+        male: "Macho"
+        female: "Hembra"
+      status:
+        active: "Activo"
+        sold: "Vendido"
+        deceased: "Fallecido"
+        archived: "Archivado"
+      herd_category:
+        calf: "Ternero/a"
+        heifer: "Novilla"
+        steer: "Novillo"
+        cow: "Vaca"
+        milking_cow: "Vaca en ordeño"
+        bull: "Toro"
+    herd/health_record:
+      event_type:
+        vaccination: "Vacunación"
+        deworming: "Desparasitación"
+        medical_treatment: "Tratamiento médico"
+        checkup: "Chequeo"
+    herd/genealogy:
+      conception_type:
+        natural: "Monta natural"
+        artificial_insemination: "Inseminación artificial"
+        embryo_transfer: "Transferencia de embriones"
+
+  # Mensajes de validación propios y de Rails.
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      accepted: "debe ser aceptado"
+      blank: "no puede estar en blanco"
+      confirmation: "no coincide"
+      empty: "no puede estar vacío"
+      equal_to: "debe ser igual a %{count}"
+      even: "debe ser par"
+      exclusion: "está reservado"
+      greater_than: "debe ser mayor que %{count}"
+      greater_than_or_equal_to: "debe ser mayor o igual que %{count}"
+      in: "debe estar en %{count}"
+      inclusion: "no está incluido en la lista"
+      invalid: "no es válido"
+      less_than: "debe ser menor que %{count}"
+      less_than_or_equal_to: "debe ser menor o igual que %{count}"
+      not_a_number: "no es un número"
+      not_an_integer: "debe ser un entero"
+      odd: "debe ser impar"
+      other_than: "debe ser distinto de %{count}"
+      present: "debe estar en blanco"
+      required: "debe existir"
+      taken: "ya está en uso"
+      too_long:
+        one: "es demasiado largo (máximo 1 carácter)"
+        other: "es demasiado largo (máximo %{count} caracteres)"
+      too_short:
+        one: "es demasiado corto (mínimo 1 carácter)"
+        other: "es demasiado corto (mínimo %{count} caracteres)"
+      wrong_length:
+        one: "no tiene el tamaño correcto (debería ser 1 carácter)"
+        other: "no tiene el tamaño correcto (deberían ser %{count} caracteres)"
+      record_invalid: "La validación falló: %{errors}"
+      at_least_one_parent: "debe tener al menos un progenitor (padre o madre)"
+      must_be_male: "debe ser macho"
+      must_be_female: "debe ser hembra"
+      cannot_be_own_parent: "no puede ser su propio padre ni su propia madre"
+      parent_birth_after_child: "debe haber nacido antes que el hijo"
+      cycle_detected: "generaría un ciclo en el árbol genealógico"
+      ear_tag_taken: "ya está en uso por otro animal activo"
+      cannot_be_in_future: "no puede ser futura"
+      event_date_in_future: "no puede ser futura"
+      next_due_before_event: "no puede ser anterior a la fecha del evento"

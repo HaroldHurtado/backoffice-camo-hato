@@ -49,11 +49,15 @@ module BackofficeCamoHato
                          httponly: true,
                          secure: Rails.env.production?
 
-    config.middleware.use ActionDispatch::Cookies
-    config.middleware.use config.session_store, config.session_options
+    config.middleware.insert_after ActionDispatch::RequestId, ActionDispatch::Cookies
+    config.middleware.insert_after ActionDispatch::Cookies, config.session_store, config.session_options
 
     # URL pública del backoffice para los enlaces de los correos
     # (por ejemplo, restablecer contraseña).
     config.x.backoffice_url = ENV.fetch("BACKOFFICE_URL", "http://localhost:5173")
+
+    # Español por defecto; inglés queda disponible como alternativa.
+    config.i18n.default_locale = :es
+    config.i18n.available_locales = %i[es en]
   end
 end

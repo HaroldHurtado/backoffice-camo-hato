@@ -1,0 +1,46 @@
+es:
+  devise:
+    confirmations:
+      confirmed: "Tu correo fue confirmado."
+      send_instructions: "Recibirás un correo con instrucciones para confirmar tu cuenta en unos minutos."
+      send_paranoid_instructions: "Si tu correo existe en nuestra base, recibirás instrucciones para confirmarlo en unos minutos."
+    failure:
+      already_authenticated: "Ya iniciaste sesión."
+      inactive: "Tu cuenta todavía no está activa."
+      invalid: "%{authentication_keys} o contraseña inválidos."
+      locked: "Tu cuenta está bloqueada."
+      last_attempt: "Te queda un intento antes de que tu cuenta se bloquee."
+      not_found_in_database: "%{authentication_keys} o contraseña inválidos."
+      timeout: "Tu sesión expiró. Inicia sesión de nuevo."
+      unauthenticated: "Debes iniciar sesión o registrarte antes de continuar."
+      unconfirmed: "Debes confirmar tu correo antes de continuar."
+    mailer:
+      reset_password_instructions:
+        subject: "Restablece tu contraseña"
+    passwords:
+      no_token: "Solo puedes entrar a esta página desde un correo de restablecimiento de contraseña."
+      send_instructions: "Recibirás un correo con instrucciones para restablecer tu contraseña en unos minutos."
+      send_paranoid_instructions: "Si tu correo existe en nuestra base, recibirás instrucciones para restablecer tu contraseña en unos minutos."
+      updated: "Tu contraseña cambió correctamente. Ya iniciaste sesión."
+      updated_not_active: "Tu contraseña cambió correctamente."
+    sessions:
+      signed_in: "Sesión iniciada correctamente."
+      signed_out: "Sesión cerrada correctamente."
+      already_signed_out: "Sesión cerrada correctamente."
+      new:
+        sign_in: "Iniciar sesión"
+    shared:
+      links:
+        forgot_your_password: "¿Olvidaste tu contraseña?"
+        sign_in: "Iniciar sesión"
+        sign_out: "Cerrar sesión"
+  errors:
+    messages:
+      already_confirmed: "ya fue confirmado, intenta iniciar sesión"
+      confirmation_period_expired: "debe confirmarse en %{period}, solicita uno nuevo"
+      expired: "expiró, solicita uno nuevo"
+      not_found: "no se encontró"
+      not_locked: "no estaba bloqueado"
+      not_saved:
+        one: "1 error evitó guardar %{resource}:"
+        other: "%{count} errores evitaron guardar %{resource}:"

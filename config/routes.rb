@@ -22,6 +22,14 @@ Rails.application.routes.draw do
         # App móvil: token de API (Authorization: Bearer).
         resource :api_token, only: %i[show create destroy], controller: "api_tokens"
       end
+
+      # Gestión del hato: animales, genealogía e historial sanitario.
+      namespace :herd do
+        resources :animals, only: %i[index show create update destroy] do
+          resource :genealogy, only: %i[show create update destroy], controller: "genealogies"
+          resources :health_records, only: %i[index create update destroy], controller: "health_records"
+        end
+      end
     end
   end
 

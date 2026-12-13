@@ -32,7 +32,7 @@
 | Lenguaje backend | Ruby 3.4+ |
 | Framework | Rails 8.1 (API + backoffice) |
 | Base de datos | PostgreSQL 14+ (Heroku Postgres en producción) |
-| Frontend | React 19 + Vite 9 |
+| Frontend | React 19 + Vite 8 |
 | Runtime frontend | Node 22 |
 | UI base | Bootstrap 5.3 |
 | Estilos | SCSS propio, separado de Bootstrap |

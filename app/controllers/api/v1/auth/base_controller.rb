@@ -19,14 +19,6 @@ module Api
           render_error("Email o contraseña inválidos", :unauthorized)
           nil
         end
-
-        def render_data(data, status: :ok)
-          render json: { data: data, errors: [] }, status: status
-        end
-
-        def render_error(messages, status)
-          render json: { data: nil, errors: Array(messages) }, status: status
-        end
       end
     end
   end

@@ -73,6 +73,30 @@ curl -H "Authorization: Bearer <token>" http://localhost:3000/api/v1/auth/api_to
 
 El token se guarda en la base como digest SHA-256 y se muestra una única vez al iniciar sesión; cada login rota el token anterior.
 
+## Gestión del hato
+
+Módulos `Animals`, `Genealogy` y `Health_Records` (namespace Rails `Herd`). Todos los endpoints requieren sesión del backoffice o token Bearer.
+
+| Método y ruta | Uso |
+|---|---|
+| `GET /api/v1/herd/animals` | Listado con filtros `ear_tag`, `herd_category`, `status` |
+| `POST /api/v1/herd/animals` | Crear animal |
+| `GET /api/v1/herd/animals/:id` | Ficha con genealogía y últimos eventos sanitarios |
+| `PATCH /api/v1/herd/animals/:id` | Editar animal |
+| `DELETE /api/v1/herd/animals/:id?archive_status=archived` | Borrado lógico (`archived`, `sold` o `deceased`) |
+| `GET/POST/PATCH/DELETE /api/v1/herd/animals/:animal_id/genealogy` | Genealogía (opcional, 0 a 1) |
+| `GET/POST/PATCH/DELETE /api/v1/herd/animals/:animal_id/health_records` | Historial sanitario (1 a muchos) |
+
+Reglas principales:
+
+- `ear_tag_code` único entre animales activos (índice único parcial en PostgreSQL).
+- El padre debe ser macho, la madre hembra, sin ciclos y con fecha de nacimiento anterior a la cría.
+- Los eventos sanitarios no pueden tener fecha futura; `next_due_date` sí puede ser futura.
+- El período de retiro de un medicamento se calcula y se expone como `withdrawal_active` / `withdrawal_end_date`.
+- Los animales nunca se borran: se archivan y conservan genealogía e historial.
+
+Etiquetas visibles y mensajes de validación en español: `config/locales/es.yml` (Rails) y `frontend/src/constants/animals.js` (UI).
+
 ## Correos
 
 - **Desarrollo**: se escriben en `tmp/mails/` (no se envían).

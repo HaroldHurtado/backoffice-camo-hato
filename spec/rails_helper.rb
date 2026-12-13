@@ -41,6 +41,9 @@ RSpec.configure do |config|
   # Helpers de FactoryBot (create, build, attributes_for...).
   config.include FactoryBot::Syntax::Methods
 
+  # Helpers de Devise para request specs (sign_in / sign_out).
+  config.include Devise::Test::IntegrationHelpers, type: :request
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')

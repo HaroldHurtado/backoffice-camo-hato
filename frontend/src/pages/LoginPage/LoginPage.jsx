@@ -20,7 +20,7 @@ export default function LoginPage() {
   }
 
   if (user) {
-    return <Navigate to="/inicio" replace />
+    return <Navigate to="/animales" replace />
   }
 
   async function handleLogin({ email, password }) {
@@ -29,7 +29,7 @@ export default function LoginPage() {
 
     try {
       await login(email, password)
-      navigate('/inicio', { replace: true })
+      navigate('/animales', { replace: true })
     } catch (err) {
       setError(err.message)
     } finally {
